@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>India GIS · Map-based planning for Indian towns and cities</title>
+<meta name="description" content="India GIS builds GIS master-plan bases, change studies and web maps for Indian towns, to the TCPO 2020 and URDPFI standards. By ARCS Design Studio, technology partner Achievers Technology.">
+<meta property="og:title" content="India GIS · Map-based planning for Indian towns and cities">
+<meta property="og:description" content="GIS master-plan bases, thirty-year change studies, flood and climate risk, and web maps a council can use every day.">
+<meta property="og:image" content="https://indiagis.com/img/hero.webp">
+<meta property="og:url" content="https://indiagis.com/">
+<link rel="canonical" href="https://indiagis.com/">
+<meta name="theme-color" content="#0e1114">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1114'/%3E%3Cpath d='M6 22c4-1 5-6 10-6s6 3 10 2' stroke='%23d9b26f' stroke-width='2' fill='none'/%3E%3Cpath d='M6 16c4-1 5-6 10-6s6 3 10 2' stroke='%23d9b26f' stroke-opacity='.5' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#14171a;--ink2:#3b4047;--mute:#6c727a;--line:#e2e4e7;--bg:#f5f4f1;--card:#fff;--dk:#0e1114;--dk2:#161a1f;--sand:#d9b26f;--sand2:#9c7a45;
+ --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--fs:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(14,17,20,.82);backdrop-filter:saturate(1.3) blur(16px);-webkit-backdrop-filter:saturate(1.3) blur(16px);border-color:rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:650;letter-spacing:.01em;color:#fff;font-size:16.5px}
+.brand svg{width:28px;height:28px}
+.links{display:flex;gap:28px;font-size:14.5px;align-items:center}
+.links a{text-decoration:none;color:rgba(255,255,255,.78);transition:color .2s}.links a:hover{color:#fff}
+.links .cta-s{border:1px solid rgba(255,255,255,.28);padding:7px 15px;border-radius:999px;color:#fff}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;color:#fff;background:var(--dk);overflow:hidden}
+#topo{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 25% 55%,rgba(14,17,20,.8),rgba(14,17,20,0) 70%),linear-gradient(180deg,rgba(14,17,20,0) 70%,var(--dk) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:64px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);font-weight:600;margin:0 0 22px}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--sand)}
+h1{font-family:var(--fs);font-weight:400;font-size:clamp(42px,6.6vw,88px);line-height:1.02;letter-spacing:-.02em;margin:0 0 26px;max-width:13ch}
+h1 em{font-style:italic;color:var(--sand)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:54ch;color:rgba(255,255,255,.76);margin:0 0 36px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s,background .2s;border:1px solid transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--sand);color:var(--dk)}.btn.p:hover{background:#e6c487}
+.btn.g{color:#fff;border-color:rgba(255,255,255,.3)}.btn.g:hover{background:rgba(255,255,255,.08)}
+.coords{position:absolute;right:28px;bottom:26px;z-index:2;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(255,255,255,.4);text-align:right}
+.scroll{position:absolute;left:50%;bottom:24px;z-index:2;width:22px;height:36px;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;transform:translateX(-50%)}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:rgba(255,255,255,.7);transform:translateX(-50%);animation:sc 1.8s infinite}
+@keyframes sc{0%{opacity:0;top:6px}40%{opacity:1}100%{opacity:0;top:18px}}
+.band{background:var(--dk);color:#fff;padding:0 0 88px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.12)}
+.num{padding:34px 24px 0 0}.num+.num{padding-left:26px;border-left:1px solid rgba(255,255,255,.12)}
+.num b{display:block;font-family:var(--fs);font-weight:400;font-size:clamp(34px,3.8vw,50px);line-height:1;letter-spacing:-.02em;margin-bottom:10px}
+.num span{display:block;font-size:14.5px;color:rgba(255,255,255,.68);max-width:26ch}
+.num small{display:block;margin-top:8px;font-size:11.5px;color:rgba(255,255,255,.4)}
+section{padding:110px 0}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sand2);font-weight:650;margin:0 0 16px}
+.kicker:before{content:"";width:24px;height:1px;background:currentColor}
+h2{font-family:var(--fs);font-weight:400;font-size:clamp(32px,3.8vw,50px);line-height:1.08;letter-spacing:-.015em;margin:0 0 20px;max-width:20ch}
+.sub{color:var(--ink2);font-size:18px;max-width:60ch;margin:0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:56px}
+.s{background:var(--card);padding:34px 32px 32px;transition:background .25s}
+.s:hover{background:#fbfaf7}
+.s .ic{width:44px;height:44px;border-radius:12px;background:#f1ede4;display:grid;place-items:center;margin-bottom:22px}
+.s svg{width:22px;height:22px;stroke:#7a5f33;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.s h3{margin:0 0 8px;font-size:18px;letter-spacing:-.005em}
+.s p{margin:0 0 14px;color:var(--ink2);font-size:15px}
+.s ul{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--mute)}
+.s li{padding:5px 0;border-top:1px solid #efefec}
+.show{background:var(--dk);color:#fff}
+.show .kicker{color:var(--sand)}.show .sub{color:rgba(255,255,255,.7)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:48px 0 22px}
+.tab{font:inherit;font-size:14px;color:rgba(255,255,255,.72);background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 17px;cursor:pointer;transition:all .2s}
+.tab:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.tab[aria-selected=true]{background:#fff;color:var(--dk);border-color:#fff}
+.stage{display:grid;grid-template-columns:1.45fr 1fr;background:var(--dk2);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden}
+.stage .pic{position:relative;aspect-ratio:4/3;background:#1d2228}
+.stage .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.stage .pic img.on{opacity:1}
+.stage .txt{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.stage h3{font-family:var(--fs);font-weight:400;font-size:30px;margin:0 0 12px;letter-spacing:-.01em}
+.stage p{color:rgba(255,255,255,.72);margin:0 0 20px}
+.stage .meta{font-size:12.5px;color:rgba(255,255,255,.45);border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+.std{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.sd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+.sd b{display:block;font-family:var(--fs);font-weight:400;font-size:22px;margin-bottom:6px}
+.sd span{font-size:14.5px;color:var(--ink2)}
+.sd small{display:block;margin-top:12px;font-size:12px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px;counter-reset:s}
+.step{padding:0 22px 0 0;position:relative}
+.step:before{counter-increment:s;content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--sand2);color:var(--sand2);font-family:var(--fs);font-size:16px;background:var(--bg);position:relative;z-index:1;margin-bottom:20px}
+.step:after{content:"";position:absolute;left:46px;right:0;top:23px;height:1px;background:var(--line)}
+.step:last-child:after{display:none}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:var(--ink2);font-size:14.5px}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+.case{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:#fff;text-decoration:none;background:#222 center/cover}
+.case:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.8))}
+.case .in{position:relative;padding:30px}
+.case .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.05em;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 11px;margin-bottom:12px}
+.case h3{font-family:var(--fs);font-weight:400;font-size:28px;margin:0 0 6px}
+.case p{margin:0;color:rgba(255,255,255,.8);font-size:15px;max-width:42ch}
+.case .go{display:inline-block;margin-top:14px;font-weight:600;font-size:14.5px}
+a.case:hover .go{text-decoration:underline}
+.case.next{background:linear-gradient(135deg,#1b2026,#2a2f36)}
+.case.next:before{display:none}
+.case.next svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:64px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.contact h2{margin-bottom:14px}
+.who{display:grid;gap:14px}
+.who div{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.who b{display:block;font-size:16px}.who span{font-size:14px;color:var(--mute)}
+.who a{font-size:14px;color:var(--sand2);font-weight:600;text-decoration:none}
+footer{background:var(--dk);color:rgba(255,255,255,.62);padding:64px 0 40px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .brand{margin-bottom:14px}
+footer h4{margin:0 0 12px;color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+footer p{margin:0 0 8px}
+footer a{color:rgba(255,255,255,.8);text-decoration:none}footer a:hover{color:#fff}
+.partner{display:flex;flex-direction:column;gap:2px}
+.partner b{color:#fff;font-weight:600;font-size:16px}
+.partner small{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;font-size:12.5px;color:rgba(255,255,255,.42)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scroll:after{animation:none}}
+@media (max-width:980px){
+ .links a:not(.cta-s){display:none}
+ section{padding:80px 0}
+ .head{grid-template-columns:1fr;gap:12px}
+ .nums{grid-template-columns:1fr 1fr}.num:nth-child(3){border-left:0;padding-left:0}.num:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12);margin-top:30px}
+ .svc{grid-template-columns:1fr 1fr}
+ .stage{grid-template-columns:1fr}.stage .txt{padding:30px 26px}
+ .std{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr;gap:26px}.step{display:grid;grid-template-columns:62px 1fr;padding:0}.step:before{grid-row:span 2;margin:0}.step:after{left:23px;top:46px;bottom:-26px;right:auto;width:1px;height:auto}
+ .work{grid-template-columns:1fr}
+ .contact{grid-template-columns:1fr;padding:38px 28px}
+ .fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}
+ .coords{display:none}
+}
+@media (max-width:600px){
+ .wrap{padding:0 20px}
+ .svc,.std{grid-template-columns:1fr}
+ .btn{width:100%;justify-content:center}
+ .fgrid{grid-template-columns:1fr}
+ .case{min-height:300px}
+ .scroll{display:none}
+ .nums{grid-template-columns:1fr}.num,.num+.num{padding-left:0;border-left:0}.num:nth-child(n+2){border-top:1px solid rgba(255,255,255,.12);margin-top:26px}
+}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+ <a class="brand" href="#top" aria-label="India GIS home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".08"/><path d="M6 22c4-1 5-6 10-6s6 3 10 2" stroke="#d9b26f" stroke-width="2" fill="none"/><path d="M6 16c4-1 5-6 10-6s6 3 10 2" stroke="#d9b26f" stroke-opacity=".5" stroke-width="2" fill="none"/></svg>India GIS</a>
+ <div class="links"><a href="#services">Services</a><a href="#showcase">Outputs</a><a href="#standards">Standards</a><a href="#work">Work</a><a class="cta-s" href="#contact">Start a project</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+ <canvas id="topo" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <p class="eyebrow">GIS for Indian towns and cities</p>
+  <h1>Plan the town you can <em>actually see.</em></h1>
+  <p class="lead">India GIS turns satellite records, census data and government maps into a planning base a council can use: where the town grew, who is at risk of flooding, where services fall short, and what to build next.</p>
+  <div class="btns"><a class="btn p" href="#services">What we do <span aria-hidden="true">→</span></a><a class="btn g" href="#contact">Start a project</a></div>
+ </div>
+ <div class="coords">Contour lines · illustrative</div>
+ <span class="scroll" aria-hidden="true"></span>
+</header>
+
+<div class="band"><div class="wrap">
+ <div class="nums">
+  <div class="num rv"><b>7,933</b><span>towns and cities in India</span><small>Census of India 2011</small></div>
+  <div class="num rv"><b>65%</b><span>of urban settlements have no master plan</span><small>NITI Aayog, Reforms in Urban Planning Capacity in India, 2021</small></div>
+  <div class="num rv"><b>31%</b><span>of Indians lived in towns and cities in 2011, up from 28% in 2001</span><small>Census of India 2001, 2011</small></div>
+  <div class="num rv"><b>1:4,000</b><span>map scale the national standard sets for a master-plan base</span><small>TCPO and Survey of India, 2020</small></div>
+ </div>
+</div></div>
+
+<main>
+<section id="services"><div class="wrap">
+ <div class="head rv">
+  <div><p class="kicker">Services</p><h2>Everything a plan needs, on one map.</h2></div>
+  <p class="sub">We build the GIS base first, then the analysis and the plan on top of it, so every number in the report can be opened, checked and updated on the map.</p>
+ </div>
+ <div class="svc rv">
+  <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></div><h3>GIS master-plan base</h3><p>Layers arranged to the TCPO 2020 structure, ready for a development plan.</p><ul><li>Roads, land use, buildings, water</li><li>Utilities and public facilities</li><li>Boundaries, villages, wards</li></ul></div>
+  <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Growth and change</h3><p>How the town spread, year by year, from the satellite record.</p><ul><li>Built-up area since 1990</li><li>Tree cover, water and farmland lost</li><li>Population estimates between censuses</li></ul></div>
+  <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M12 3v8M8 7l4 4 4-4"/></svg></div><h3>Flood and climate risk</h3><p>Who lives in harm's way, and which drains have been built over.</p><ul><li>Flood depth and past flood extents</li><li>Urban heat and air quality</li><li>Terrain, slope and drainage</li></ul></div>
+  <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Land and value</h3><p>Revenue villages, ready-reckoner zones and registered projects, without personal records.</p><ul><li>Village and survey-number reference</li><li>Ready-reckoner rate maps</li><li>Reserved and restricted land</li></ul></div>
+  <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Service gaps and investment</h3><p>Schools, health, parks and transit measured against URDPFI norms, then costed.</p><ul><li>Walking reach to each facility</li><li>Demand to the plan year</li><li>Capital investment plan and phasing</li></ul></div>
+  <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Web maps and field tools</h3><p>A private web map for the council and planners, with survey tools for field teams.</p><ul><li>Layers, time slider, before-and-after</li><li>Field points on any phone</li><li>Exports in GeoJSON, CSV and PDF</li></ul></div>
+ </div>
+</div></section>
+
+<section class="show" id="showcase"><div class="wrap">
+ <div class="head rv">
+  <div><p class="kicker">Sample outputs</p><h2>Maps that answer a planner's questions.</h2></div>
+  <p class="sub">Examples from a town study in the Mumbai region. Every map carries its source, a scale bar and a north arrow, and every layer can be opened on the web map.</p>
+ </div>
+ <div class="tabs rv" role="tablist" aria-label="Sample outputs">
+  <button class="tab" role="tab" aria-selected="true" data-i="0">Growth</button>
+  <button class="tab" role="tab" aria-selected="false" data-i="1">Then and now</button>
+  <button class="tab" role="tab" aria-selected="false" data-i="2">Flood risk</button>
+  <button class="tab" role="tab" aria-selected="false" data-i="3">Land records</button>
+  <button class="tab" role="tab" aria-selected="false" data-i="4">Strategy</button>
+ </div>
+ <div class="stage rv">
+  <div class="pic">
+   <img class="on" src="img/map_growth.webp" alt="Map showing the year each part of a town was first built" width="900" height="900">
+   <img src="img/sat_2005_2025.webp" alt="Satellite views of the same town in 2005 and 2025" loading="lazy" width="1200" height="600">
+   <img src="img/map_flood.webp" alt="Map of modelled 100-year flood depth" loading="lazy" width="900" height="900">
+   <img src="img/map_villages.webp" alt="Map of revenue villages inside a municipal boundary" loading="lazy" width="900" height="900">
+   <img src="img/map_concept.webp" alt="Concept map of a spatial strategy" loading="lazy" width="900" height="900">
+  </div>
+  <div class="txt"><h3 id="sh">When each place was built</h3><p id="sp">Built-up land traced from the satellite record, coloured by the year it first appeared. It shows where growth went, and how fast.</p><div class="meta" id="sm">Source: Tsinghua GAIA (1985–2018, 30 m), Google Dynamic World (2019–24)</div></div>
+ </div>
+</div></section>
+
+<section id="standards"><div class="wrap">
+ <div class="head rv">
+  <div><p class="kicker">Standards</p><h2>Built to the national rulebook.</h2></div>
+  <p class="sub">We follow the Government of India's own standards, and we say plainly where open data falls short of them and what survey is still needed.</p>
+ </div>
+ <div class="std rv">
+  <div class="sd"><b>TCPO 2020</b><span>GIS master plans for small and medium towns: layer structure, scales and accuracy</span><small>MoHUA and Survey of India</small></div>
+  <div class="sd"><b>URDPFI 2015</b><span>Norms for land use, facilities, roads and plan preparation</span><small>Ministry of Urban Development</small></div>
+  <div class="sd"><b>CPHEEO</b><span>Service levels for water supply, sewerage and solid waste</span><small>Ministry of Housing and Urban Affairs</small></div>
+  <div class="sd"><b>WGS 84 · UTM</b><span>Datum and projection as the TCPO standard sets them</span><small>Areas measured in UTM, metres</small></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="head rv">
+  <div><p class="kicker">How we work</p><h2>From open data to a plan you can defend.</h2></div>
+  <p class="sub">Open data gets a town most of the way. Where it doesn't, the study lists exactly which records to request and which areas to survey.</p>
+ </div>
+ <div class="steps rv">
+  <div class="step"><h3>Collect</h3><p>Census, budgets, development plans, government portals and site visits.</p></div>
+  <div class="step"><h3>Map</h3><p>Satellite records, OpenStreetMap and village maps in one GIS base.</p></div>
+  <div class="step"><h3>Analyse</h3><p>Growth, flood, heat, service gaps and land value.</p></div>
+  <div class="step"><h3>Plan</h3><p>Population to the plan year, land use, projects and costs.</p></div>
+  <div class="step"><h3>Publish</h3><p>A plan report and a web map the council keeps up to date.</p></div>
+ </div>
+</div></section>
+
+<section id="work" style="padding-top:0"><div class="wrap">
+ <div class="head rv">
+  <div><p class="kicker">Work</p><h2>Town studies.</h2></div>
+  <p class="sub">Each town gets its own private web map at <em>town</em>.indiagis.com, with the plan report alongside.</p>
+ </div>
+ <div class="work rv">
+  <a class="case" href="https://badlapur.indiagis.com" style="background-image:url(img/hero.webp)"><div class="in"><span class="tag">Case study · login required</span><h3>Kulgaon-Badlapur, Maharashtra</h3><p>GIS base, 1990–2025 change study and draft development plan.</p><span class="go">Open web map →</span></div></a>
+  <a class="case next" href="#contact"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#d9b26f" stroke-width="1"><path d="M-10 220c60-30 110 10 170-20s110-60 250-30"/><path d="M-10 190c60-30 110 10 170-20s110-60 250-30"/><path d="M-10 160c60-30 110 10 170-20s110-60 250-30"/><path d="M-10 130c60-30 110 10 170-20s110-60 250-30"/><path d="M-10 100c60-30 110 10 170-20s110-60 250-30"/></g></svg><div class="in"><span class="tag">Open</span><h3>Your town next</h3><p>Councils, planning consultants and colleges can commission a town study or a GIS base on the same platform.</p><span class="go">Start a project →</span></div></a>
+ </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+ <div class="contact rv">
+  <div><p class="kicker">Start a project</p><h2>Tell us about your town.</h2><p class="sub">A GIS base, a change study, a flood-risk review or a full development-plan study. We will reply with the scope, the data needed and a timeline.</p></div>
+  <div class="who">
+   <div><b>ARCS Design Studio</b><span>Planning, urban design and reports</span></div>
+   <div><b>Achievers Technology</b><span>Technology partner: GIS, web maps and hosting</span><br><a href="https://achieverstechnology.com" rel="noopener">achieverstechnology.com →</a></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fgrid">
+  <div><a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".08"/><path d="M6 22c4-1 5-6 10-6s6 3 10 2" stroke="#d9b26f" stroke-width="2" fill="none"/><path d="M6 16c4-1 5-6 10-6s6 3 10 2" stroke="#d9b26f" stroke-opacity=".5" stroke-width="2" fill="none"/></svg>India GIS</a><p>Map-based planning for Indian towns and cities.</p><p>Independent studies. Not a government website.</p></div>
+  <div><h4>Explore</h4><p><a href="#services">Services</a></p><p><a href="#showcase">Sample outputs</a></p><p><a href="#standards">Standards</a></p><p><a href="#work">Work</a></p></div>
+  <div><h4>Studio</h4><div class="partner"><b>ARCS Design Studio</b><small>Planning and design</small></div><div class="partner" style="margin-top:18px"><small>Technology partner</small><b><a href="https://achieverstechnology.com" rel="noopener">Achievers Technology</a></b></div></div>
+ </div>
+ <div class="legal"><span>© 2026 ARCS Design Studio · Technology partner: Achievers Technology</span><span>Map data © OpenStreetMap contributors · Imagery: Copernicus Sentinel-2, USGS Landsat</span></div>
+</div></footer>
+
+<script>
+(()=>{
+const nav=document.getElementById('nav');const f=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',f,{passive:true});f();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const D=[['When each place was built','Built-up land traced from the satellite record, coloured by the year it first appeared. It shows where growth went, and how fast.','Source: Tsinghua GAIA (1985–2018, 30 m), Google Dynamic World (2019–24)'],
+['The same ground, twenty years apart','Satellite photos of the town centre in 2005 and 2025, at the same scale, with the municipal boundary on top.','Source: USGS Landsat, 15–30 m (2005); Copernicus Sentinel-2, 10 m (2025)'],
+['Where the 100-year flood reaches','Modelled depth of a once-in-a-hundred-year flood, shown with the flood mapped from radar in 2019.','Source: EU JRC / GloFAS 100-year flood map (about 90 m); Sentinel-1 radar, 2019'],
+['Revenue villages inside the town','The village sheets that make up the municipal area: the starting point for land records and ready-reckoner rates.','Source: Mahabhunakasha, Government of Maharashtra (viewed, traced); © OpenStreetMap contributors'],
+['A spatial strategy','Where to grow, where to protect and which corridors to strengthen, drawn on the same base as the analysis.','Source: study proposals drawn from the flood, drainage and elevation layers']];
+const tabs=[...document.querySelectorAll('.tab')],imgs=[...document.querySelectorAll('.stage img')];
+const sh=document.getElementById('sh'),sp=document.getElementById('sp'),sm=document.getElementById('sm');
+tabs.forEach(t=>t.addEventListener('click',()=>{const i=+t.dataset.i;tabs.forEach(x=>x.setAttribute('aria-selected',x===t));imgs.forEach((m,k)=>m.classList.toggle('on',k===i));[sh.textContent,sp.textContent,sm.textContent]=D[i]}));
+const c=document.getElementById('topo'),x=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,S=9,cols,rows,t=Math.random()*100,vis=true;
+function size(){const r=devicePixelRatio>1?1.5:1;W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);S=W<700?11:9;cols=Math.ceil(W/S)+1;rows=Math.ceil(H/S)+1}
+function fld(i,j){const a=i*S/W*6.4,b=j*S/H*4.2;
+ return Math.sin(a*1.3+t*.11)+Math.sin(b*1.7-t*.07+a*.6)+.8*Math.sin((a+b)*1.1+t*.05)+.6*Math.cos(a*2.3-b*1.9+t*.09)+1.8*Math.exp(-((a-2.3)**2+(b-1.1)**2)*.9)*Math.sin(t*.03+1.5)}
+function draw(){
+ x.clearRect(0,0,W,H);const v=new Float32Array(cols*rows);
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)v[j*cols+i]=fld(i,j);
+ for(let n=0,lv=-3.2;lv<=3.6;lv+=.3,n++){const major=n%5===0;x.strokeStyle=major?'rgba(217,178,111,.55)':'rgba(217,178,111,.2)';x.lineWidth=major?1.2:.8;x.beginPath();
+  for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){
+   const a=v[j*cols+i],b=v[j*cols+i+1],cc=v[(j+1)*cols+i+1],d=v[(j+1)*cols+i];
+   const id=(a>lv)|((b>lv)<<1)|((cc>lv)<<2)|((d>lv)<<3);if(id===0||id===15)continue;
+   const X=i*S,Y=j*S,p=(u,w)=>(lv-u)/(w-u);
+   const T=[X+S*p(a,b),Y],R=[X+S,Y+S*p(b,cc)],B=[X+S*p(d,cc),Y+S],Lf=[X,Y+S*p(a,d)];
+   const seg=(P,Q)=>{x.moveTo(P[0],P[1]);x.lineTo(Q[0],Q[1])};
+   switch(id){case 1:case 14:seg(Lf,T);break;case 2:case 13:seg(T,R);break;case 3:case 12:seg(Lf,R);break;case 4:case 11:seg(R,B);break;
+    case 5:seg(Lf,T);seg(R,B);break;case 6:case 9:seg(T,B);break;case 7:case 8:seg(Lf,B);break;case 10:seg(T,R);seg(Lf,B);break}}
+  x.stroke()}
+}
+let last=0;function loop(ts){if(vis&&ts-last>66){t+=.12;draw();last=ts}requestAnimationFrame(loop)}
+size();draw();addEventListener('resize',()=>{size();draw()});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+if(!still)requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
